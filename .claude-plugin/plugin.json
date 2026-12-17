@@ -1,7 +1,7 @@
 {
   "name": "quickbar",
-  "version": "0.4.4",
-  "description": "A plugin manager in a bar above the prompt: pick one plugin's rules for this conversation, and any plugin's tools for the next message.",
+  "version": "0.4.5",
+  "description": "For when you have more plugins than you can remember commands for, and their rules contradict each other. A bar above the prompt puts every tool one click away and keeps one set of rules per conversation.",
   "author": {
     "name": "Jme1789",
     "url": "https://github.com/Jme1789"
