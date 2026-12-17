@@ -192,7 +192,7 @@ export function createRpcHandler(opts: { env?: DiscoveryEnv; panelHtmlPath: stri
         return ok({
           protocolVersion,
           capabilities: { tools: {}, resources: {} },
-          serverInfo: { name: 'quickbar', version: '0.4.3' },
+          serverInfo: { name: 'quickbar', version: '0.4.4' },
         })
       }
 

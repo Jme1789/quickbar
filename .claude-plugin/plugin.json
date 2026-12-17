@@ -1,6 +1,6 @@
 {
   "name": "quickbar",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "A plugin manager in a bar above the prompt: pick one plugin's rules for this conversation, and any plugin's tools for the next message.",
   "author": {
     "name": "Jme1789",

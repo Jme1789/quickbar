@@ -95,7 +95,7 @@ const state: UiState = {
   canSendMessage: false,
 }
 
-const app = new App({ name: 'QuickBar', version: '0.4.3' }, {})
+const app = new App({ name: 'QuickBar', version: '0.4.4' }, {})
 
 const topRuleWrap = document.getElementById('top-rule-wrap') as HTMLDivElement
 const refreshBtn = document.getElementById('refresh-btn') as HTMLButtonElement
