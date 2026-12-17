@@ -7,7 +7,7 @@
       <path d="M37 33H0l7-7h23V7l7-7z" fill="#74371D"/>
     </g>
   </defs>
-  <g transform="rotate(-8 64 64)">
+  <g transform="translate(6 0) rotate(-8 64 64)">
     <use href="#piece" x="19" y="17"/>
     <use href="#piece" x="19" y="50"/>
     <use href="#piece" x="56" y="50"/>

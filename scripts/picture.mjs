@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { openPage } from './browser.mjs'
-import { copyPlugin, fixtures, out, root, run } from './engine.mjs'
+import { copyPlugin, fixtures, out, run } from './engine.mjs'
 
 export const WIDTHS = { wide: 738, narrow: 440 }
 // Presses, then a picture under that name.
@@ -18,24 +18,6 @@ const SCENES = [
   ['tools', ['tools-Build']],
   ['picked', ['tool-/beta:a-command-with-a-rather-long-name', 'flow', 'flow-uikit', 'tools-Layout', 'tool-/uikit:tool-1', 'tool-/uikit:tool-2', 'tool-/uikit:tool-3']],
 ]
-
-// The picture in the README: made-up workflows that show what the bar is for.
-const COVER = {
-  files: {
-    'clean-code.json': JSON.stringify({ name: 'clean-code', kind: 'Code', about: '只写必要的代码', rules: ['r'], levels: ['lite', 'full'], level: 'full', tools: {
-      Plan: [['定结构', '/clean-code:design', '动手前先定好结构']],
-      Check: [['查改动', '/clean-code:review', '提交前查一遍这次改动'], ['查全库', '/clean-code:audit', '找出整个项目里最该先修的地方'], ['补测试', '/clean-code:tests', '给没有测试的逻辑补上测试']],
-    } }),
-    'lowpoly.json': JSON.stringify({ name: 'lowpoly', kind: '3D', about: '低面数建模', rules: ['r'], tools: { Shape: [['布线', '检查布线', '检查面的走向']] } }),
-    'writer.json': JSON.stringify({ name: 'writer', kind: 'Text', about: '写稿和改稿', rules: ['r'], tools: { Draft: [['大纲', '/writer:outline', '先列大纲']] } }),
-  },
-  commands: [],
-  scenes: [
-    ['选一套规则', ['flow']],
-    ['只用这套规则', ['flow-clean-code']],
-    ['点选工具，附在下一条消息上', ['all', 'view-clean-code', 'group-Check', 'tool-/clean-code:review', 'tool-/clean-code:tests']],
-  ],
-}
 
 function testFiles() {
   const dir = path.join(fixtures, 'quickbar')
@@ -204,16 +186,4 @@ export async function picture() {
   const image = path.join(out, 'bar.png')
   fs.writeFileSync(image, await tab.screenshot().finally(tab.close))
   console.log(`picture: ${image}`)
-}
-
-export async function cover() {
-  const width = WIDTHS.wide
-  const bands = Object.entries(draw(width, COVER)).map(([scene, tree]) => `<div><p>${scene}</p><div class="band" style="width:${width}px">${html(tree)}</div></div>`)
-  const page = path.join(out, 'cover.html')
-  fs.writeFileSync(page, `<!doctype html><meta charset="utf-8"><title>cover</title><style>${STYLE}</style><div id="all" style="display:grid;gap:20px;padding:24px;width:fit-content">${bands.join('')}</div>`)
-  const tab = await openPage(page, width + 48, 1000)
-  await tab.resize(width + 48, await tab.evaluate(`document.getElementById('all').offsetHeight`), 2)
-  const image = path.join(root, 'assets/bar.png')
-  fs.writeFileSync(image, await tab.screenshot().finally(tab.close))
-  console.log(`cover: ${image}`)
 }

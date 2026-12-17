@@ -40,6 +40,8 @@ export async function openPage(file, width, height) {
   }
   const resize = (w, h, deviceScaleFactor = 1) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor, mobile: false })
   await resize(width, height)
+  // Where a page paints no background, its picture is see-through.
+  await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } })
   await send('Page.navigate', { url: `file:///${file.replaceAll('\\', '/')}` })
   while (!(await evaluate(`document.readyState === 'complete' && location.protocol === 'file:'`))) await wait(50)
   return {
