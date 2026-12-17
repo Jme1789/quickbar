@@ -41,6 +41,20 @@
 
 程序会自己找 Claude Code。找不到时把 `claude.exe` 的完整路径写进环境变量 `QUICKBAR_CLAUDE`。
 
+## 分支
+
+按 git flow 管理。
+
+| 分支 | 用途 |
+|---|---|
+| `main` | 已发布的版本。使用者从这里安装，所以不直接在上面提交 |
+| `develop` | 下一版的内容 |
+| `feature/<名字>` | 一项改动。从 `develop` 分出，做完合回 `develop` |
+| `release/<版本>` | 发布前改版本号。从 `develop` 分出，合到 `main` 和 `develop` |
+| `hotfix/<版本>` | 修已发布版本的急事。从 `main` 分出，合到 `main` 和 `develop` |
+
+合并用 `git merge --no-ff`，合完删掉分支。每次合到 `main` 都打标签 `v<版本>`。
+
 ## 改代码时守住的几条
 
 - 一个会话只有一套规则生效，默认一套都不加载。换一套就整段换掉，旧的不留。
