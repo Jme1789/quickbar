@@ -5,8 +5,8 @@
 <h1 align="center">QuickBar</h1>
 
 <p align="center">
-  <strong>插件越装越多，斜杠命令记不住，几套规则还会互相冲突。</strong><br>
-  QuickBar 在 Claude 的输入框上方加一条栏，工具点一下就能用，规则一个会话只开一套。
+  <strong>插件越装越多？斜杠命令记不住？几套规则还会互相冲突？</strong><br>
+  QuickBar 在 Claude 的输入框上方添加快捷栏，工具点一下就能用，规则一个会话只开一套。
 </p>
 
 <p align="center">
