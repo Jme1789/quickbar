@@ -34,7 +34,7 @@
 | `node scripts/dev.mjs hover` | 用真鼠标从每个列表的最下面移到最上面，核对每一行都显示自己的说明，上方的按钮也点得到，约 1 分钟 |
 | `node scripts/dev.mjs picture` | 按桌面端的排版规则画出快捷栏，宽窄各一份，存到 `out/bar.png` |
 | `node scripts/dev.mjs all` | 上面四项 |
-| `node scripts/dev.mjs cover` | 重画 README 里的图，存到 `assets/bar.png` |
+| `node scripts/dev.mjs cover` | 重画 README 里的四张图，存到 `assets/` |
 | `node scripts/dev.mjs pack` | 测试通过后做出 `out/quickbar-<版本>.zip`，查一遍有没有密钥和个人信息，再从这个文件装进空环境跑一次 |
 | `node scripts/dev.mjs install` | 测试通过后装到 `~/.claude/mods/quickbar`，新会话开始用 |
 | `node scripts/antigravity.mjs <test、build 或 install>` | Antigravity 版的测试、打包和安装。`build` 和 `install` 要先运行 `npm install --prefix antigravity` |
