@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "quickbar",
-      "description": "把装过的插件和技能排成输入框上方的一条栏：每个会话选一套规则，每条消息点选工具。",
+      "description": "插件越装越多，斜杠命令记不住，几套规则还会互相冲突。QuickBar 在输入框上方加一条栏，工具点一下就能用，规则一个会话只开一套。",
       "source": "./",
       "category": "productivity"
     }
