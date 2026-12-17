@@ -1,0 +1,11 @@
+{
+  "name": "quickbar",
+  "version": "0.4.2",
+  "description": "A plugin manager in a bar above the prompt: pick one plugin's rules for this conversation, and any plugin's tools for the next message.",
+  "author": {
+    "name": "Jme1789",
+    "url": "https://github.com/Jme1789"
+  },
+  "license": "MIT",
+  "types": "./hooks/types.d.ts"
+}

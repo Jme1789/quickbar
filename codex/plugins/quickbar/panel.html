@@ -1,0 +1,41 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>QuickBar · Codex</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,"Microsoft YaHei";max-width:1060px;margin:auto;padding:24px;color:#243535;background:#f6f7f4}header,footer,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{letter-spacing:-1px;font-size:26px;margin:0}small,p{color:#61716d}h2{font-size:19px;margin:22px 0 6px}h2 small{font-weight:400;font-size:14px;margin-left:14px}input,button,select{padding:8px 13px;font:inherit;border:1px solid #d6dedb;border-radius:9px;background:white;color:inherit}button{cursor:pointer}button:hover:not(:disabled){border-color:#097264}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],#copy{color:white;background:#126456}b{min-width:84px;font-weight:500;color:#50655d}.row{margin:10px 0}section{padding:0 0 14px;border-bottom:1px solid #dde4df}footer{position:sticky;bottom:0;padding:16px;background:#e4eee9;border-radius:12px}#out{flex:1;min-width:200px}#status{font-size:13px}#query{width:260px}
+</style>
+<header><h1>QuickBar <small> / Codex</small></h1><input id=query type=search placeholder="搜索短名、命令或用途"></header>
+<p>工具只用一次。选好后复制到 Codex，补上你的任务。灰色项在 Codex 中不可用。</p>
+<div class=row><b>工作流</b><select id=mode><option value="">保持当前设置</option><option value=off>关闭</option></select><select id=level hidden></select></div>
+<main></main>
+<footer><input id=out readonly aria-label="待复制的指令"><button id=copy>复制指令</button><span id=status role=status></span></footer>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), mode=$('mode'),level=$('level'),query=$('query'),out=$('out'),copy=$('copy'),statusBox=$('status'),picked=new Set()
+function el(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+for(const f of data.filter(f=>f.mode))mode.add(new Option(f.name,f.name))
+function update(){
+ out.value=['$quickbar:quickbar',...(mode.value?['--mode',mode.value]:[]),...(level.value?['--level',level.value]:[]),...picked].join(' ')
+ copy.disabled=!picked.size&&!mode.value
+ statusBox.textContent=picked.size+' 项'
+}
+function draw(){
+ const main=document.querySelector('main');main.replaceChildren()
+ const q=query.value.trim().toLowerCase()
+ for(const f of data){
+  const block=el(main,'section',''),head=el(block,'h2',f.name);el(head,'small',f.about)
+  for(const [group,ts] of f.groups){
+   const row=el(block,'div','');row.className='row';el(row,'b',group)
+   for(const t of ts){
+    if(![f.name,group,t.label,t.tip,t.id].join(' ').toLowerCase().includes(q))continue
+    const b=el(row,'button',t.label);b.title=t.id+' · '+t.tip;b.disabled=!t.ok
+    const mark=()=>b.setAttribute('aria-pressed',String(picked.has(t.id)));mark()
+    b.onclick=()=>{if(!picked.delete(t.id))picked.add(t.id);mark();update()}
+   }
+   if(row.children.length===1)row.remove()
+  }
+  if(block.children.length===1)block.remove()
+ }
+}
+mode.onchange=()=>{level.replaceChildren();const f=data.find(f=>f.name===mode.value);for(const l of f?.levels||[])level.add(new Option(l,l,false,l===f.level));level.hidden=!level.length;update()}
+level.onchange=update;query.oninput=draw
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.value);picked.clear();draw();update();statusBox.textContent='已复制，请粘贴到 Codex'}catch{out.select();statusBox.textContent='请按 Ctrl+C 复制'}}
+draw();update()
+</script></html>

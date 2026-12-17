@@ -1,0 +1,10 @@
+{
+  "name": "quickbar",
+  "version": "1.0.0",
+  "description": "复用 Claude QuickBar 的中文短名、分组和工作流，按本机已有的 Codex 技能选择工具。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "QuickBar",
+    "shortDescription": "按中文短名选择工具和工作流"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "quickbar",
+  "displayName": "QuickBar",
+  "version": "0.4.2",
+  "description": "快捷栏：每个会话选一套工作流规则，点一下把插件和技能工具附到下一条消息。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 QuickBar 侧边栏"
+  ]
+}

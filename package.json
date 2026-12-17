@@ -1,0 +1,12 @@
+{
+  "name": "quickbar",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "A plugin manager in a bar above the prompt, for Claude Code, Codex and Antigravity.",
+  "scripts": {
+    "test": "node scripts/dev.mjs test && node scripts/antigravity.mjs test",
+    "test:all": "node scripts/dev.mjs all && node scripts/antigravity.mjs test",
+    "pack:zip": "node scripts/dev.mjs pack"
+  }
+}

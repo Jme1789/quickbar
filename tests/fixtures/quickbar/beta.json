@@ -1,0 +1,13 @@
+{
+  "name": "beta",
+  "kind": "Code",
+  "about": "没有级别、带补充规则的一套",
+  "plugin": "beta",
+  "rulesSkill": "beta-mode",
+  "rules": ["BETA-LIMITS"],
+  "tools": {
+    "Learn": [["教学", "/beta:teach", "从头讲到你真的懂"]],
+    "Ask": [["帮助", "/beta:help", "不知道用哪个时问它"]],
+    "Build": [["架构", "/beta:a-command-with-a-rather-long-name", "写代码前先定好结构，定好之后再动手，免得做到一半发现方向错了又要从头来过一遍"]]
+  }
+}

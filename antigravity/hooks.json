@@ -1,0 +1,23 @@
+{
+  "quickbar-rules": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./dist/hook.mjs",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./dist/hook.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

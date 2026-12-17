@@ -1,0 +1,9 @@
+node_modules/
+out/
+local/
+antigravity/dist/
+codex/bar/*.exe
+.claude/settings.local.json
+# Written by the engine when it loads the plugin.
+.claude-plugin/types/
+/tsconfig.json

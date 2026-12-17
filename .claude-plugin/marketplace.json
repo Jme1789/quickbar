@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "quickbar",
+  "description": "面向 AI 编程工具用户的插件管理器。",
+  "owner": {
+    "name": "Jme1789",
+    "url": "https://github.com/Jme1789"
+  },
+  "plugins": [
+    {
+      "name": "quickbar",
+      "description": "把装过的插件和技能排成输入框上方的一条栏：每个会话选一套规则，每条消息点选工具。",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

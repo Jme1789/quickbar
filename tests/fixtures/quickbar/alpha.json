@@ -1,0 +1,12 @@
+{
+  "name": "alpha",
+  "kind": "Code",
+  "about": "有级别的一套",
+  "plugin": "alpha",
+  "rulesSkill": "alpha",
+  "levels": ["lite", "full", "ultra"],
+  "level": "full",
+  "helpers": true,
+  "mute": "ALPHA-OPENING",
+  "tools": { "Inspect": [["挑刺", "/alpha:alpha-review", "查这次改动"]] }
+}
